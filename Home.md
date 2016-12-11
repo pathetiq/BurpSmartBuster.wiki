@@ -4,39 +4,31 @@
 
 Prerequisite:
 
- - Install Jython 2.7
+ - Install Jython 2.7 ([jython_installer-2.7.0.jar](http://search.maven.org/remotecontent?filepath=org/python/jython-installer/2.7.0/jython-installer-2.7.0.jar))
+
  
-Inside Jython (using pip from jython bin folder) install:
+### Installation steps OS kali linux 
 
- - git clone https://github.com/sloria/TextBlob.git 
-    - git branch tag/0.11.1
- - apt-get install python-beautifulsoup
- - apt-get install python-request
- - pip install tld
+*Not tested on Windows*  
+**Note**: The installation order is important 
 
-Make sure to adjust the system path in the code to load the module:
+**Install bs4, requests and tld**:
+- /path/to/jython/bin/pip install bs4 requests tld
 
-    sys.path.append("/usr/local/lib/python2.7/site-packages")
-    sys.path.append("/home/USERNAME/Documents/Apps/TextBlob")
-    sys.path.append("/home/USERNAME/Documents/Apps/nltk") 
+**Install nltk**:
+- git clone https://github.com/nltk/nltk.git
+- cd nltk
+- git checkout tags/3.1
+- /path/to/jython/bin/jython setup.py install
 
-### Installation steps OS kali linux
+**Install TextBlob**:
+- git clone https://github.com/sloria/TextBlob.git
+- cd TextBlob
+- git checkout tags/0.11.0
+- /path/to/jython/bin/jython setup.py install
 
-- java -jar jython_installer-2.7.0.jar
-- cd /root/jython2.7.0/bin
-- ./pip install beautifulsoup4 requests tld textblob
-- verify that textblob version is 0.11.1 if it's not, install this version: 
-  - git clone https://github.com/sloria/TextBlob.git 
-    - git branch tag/0.11.1
+#### Activate the plugin in Burp Suite Extender 
 
-#### changes -> BurpSmartBuster.py
+- Tab Extender -> Tab Options -> Python Environment : path /root/jython2.7.0/jython.jar
 
-- sys.path.append("/root/jython2.7.0/Lib/site-packages/")
-- sys.path.append("/root/jython2.7.0/Lib/site-packages/textblob")
-- sys.path.append("/root/jython2.7.0/Lib/site-packages/nltk")
-
-#### BurpSuite extender 
-
-- Tab Extender -> Tab Options -> Python Environment : path /root/jython2.7.0/jpython.jar
-
-*Note*: We need textblob 0.11.1 as the next version use sqlite3 module that is not supported by jython as of July 29th 2016. See bug report here: [Jython Issue 1682864](http://bugs.jython.org/issue1682864)
+*Note*: We need textblob 0.11.0 and nltk 3.1 as the next version use sqlite3 module that is not supported by jython as of July 29th 2016. See bug report here: [Jython Issue 1682864](http://bugs.jython.org/issue1682864)
