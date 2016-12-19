@@ -16,7 +16,7 @@ Prerequisite:
 - /path/to/jython/bin/pip install bs4 tld
 
 **Install version 2.10 of requests**
-[Download](https://pypi.python.org/pypi/requests/2.10.0#downloads) and then install with:
+- [Download](https://pypi.python.org/pypi/requests/2.10.0#downloads) and then install with:
 /path/to/jython/bin/jython setup.py install
 
 **Install nltk**:
