@@ -12,7 +12,7 @@ Prerequisite:
 *Not tested on Windows*  
 **Note**: The installation order is important 
 
-**Install bs4, requests and tld**:
+**Install bs4 and tld**:
 - /path/to/jython/bin/pip install bs4 tld
 
 **Install version 2.10 of requests**
