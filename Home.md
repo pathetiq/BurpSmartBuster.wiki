@@ -1,4 +1,4 @@
-# This will be updated soon with all options
+_This will be updated soon with all options_
 
 ## Install new languages to detect words with the Spider module
 
