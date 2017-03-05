@@ -1,13 +1,25 @@
 # This will be updated soon with all options
 
-## Installation
+## Install new languages to detect words with the Spider module
 
-Prerequisite:
+Open your jython used by Burp Suite:
 
- - Install Jython 2.7 ([jython_installer-2.7.0.jar](http://search.maven.org/remotecontent?filepath=org/python/jython-installer/2.7.0/jython-installer-2.7.0.jar))
+- /path/to/jython/bin/jython
 
+Inside jython:
+
+    import nltk
+    nltk.download('punkt')
+
+### Installation in Burp Store
+
+Simply install the plug-in gfrom the Burp Store in the Extender tab.
  
-### Installation steps OS kali linux 
+### Manual installation steps for: OS kali linux 
+
+*Prerequisites*
+
+- Install Jython 2.7 ([jython_installer-2.7.0.jar](http://search.maven.org/remotecontent?filepath=org/python/jython-installer/2.7.0/jython-installer-2.7.0.jar))
 
 *Not tested on Windows*  
 **Note**: The installation order is important 
